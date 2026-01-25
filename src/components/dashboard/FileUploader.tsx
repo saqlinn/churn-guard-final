@@ -151,7 +151,12 @@ const FileUploader = () => {
 
       setPredictions(predictions);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to get predictions. Please try again.');
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+      if (errorMessage.includes('Failed to fetch') || errorMessage.includes('NetworkError')) {
+        setError('Unable to connect to the prediction API. This is likely a CORS issue - please ensure your backend allows requests from this domain.');
+      } else {
+        setError(errorMessage);
+      }
     } finally {
       setIsLoading(false);
     }

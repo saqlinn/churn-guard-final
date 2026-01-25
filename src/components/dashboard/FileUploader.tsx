@@ -141,18 +141,20 @@ const FileUploader = () => {
 
       const result = await response.json();
       
-      // Process the result - expecting an array of predictions
-      const predictions: PredictionResult[] = (result.predictions || result || []).map(
-        (item: Record<string, unknown>, index: number) => ({
-          customer_id: item.customer_id || item.CustomerID || `Customer_${index + 1}`,
-          churn_probability: Number(item.churn_probability || item.Churn_Probability || item.probability || 0),
-          risk_level: item.risk_level || item.Risk_Level || 
-            (Number(item.churn_probability || item.Churn_Probability || item.probability || 0) > 0.7 
-              ? 'High' 
-              : Number(item.churn_probability || item.Churn_Probability || item.probability || 0) > 0.4 
-                ? 'Medium' 
-                : 'Low'),
-        })
+      // Process the result - API returns { data: [...] } structure
+      const rawData = result.data || result.predictions || result;
+      const dataArray = Array.isArray(rawData) ? rawData : [];
+      
+      const predictions: PredictionResult[] = dataArray.map(
+        (item: Record<string, unknown>, index: number) => {
+          const prob = Number(item.churn_probability || item.Churn_Probability || item.probability || 0);
+          return {
+            customer_id: String(item.customer_id || item.customerID || item.CustomerID || `Customer_${index + 1}`),
+            churn_probability: prob,
+            risk_level: String(item.risk_level || item.Risk_Level || 
+              (prob > 0.7 ? 'High' : prob > 0.4 ? 'Medium' : 'Low')) as 'High' | 'Medium' | 'Low',
+          };
+        }
       );
 
       setPredictions(predictions);

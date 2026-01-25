@@ -133,6 +133,12 @@ const FileUploader = () => {
         throw new Error(errorData.detail || `API error: ${response.status}`);
       }
 
+      // Check if response is JSON
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        throw new Error('Backend returned non-JSON response. Please ensure your /predict endpoint returns JSON data, not a file download.');
+      }
+
       const result = await response.json();
       
       // Process the result - expecting an array of predictions

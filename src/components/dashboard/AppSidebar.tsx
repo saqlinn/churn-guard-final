@@ -39,7 +39,9 @@ export function AppSidebar() {
     <Sidebar className="border-r border-border bg-card">
       <SidebarHeader className="p-4 border-b border-border">
         <div className="flex items-center">
-          <span className="text-lg font-bold text-foreground">ChurnGuard</span>
+          <span className="text-lg font-bold text-foreground">
+            Churn<span className="text-primary">Guard</span>
+          </span>
         </div>
       </SidebarHeader>
 

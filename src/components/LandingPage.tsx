@@ -58,7 +58,9 @@ const LandingPage = ({ onGetStarted }: LandingPageProps) => {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <span className="text-2xl font-bold text-foreground">ChurnGuard</span>
+            <span className="text-2xl font-bold text-foreground">
+              Churn<span className="text-primary">Guard</span>
+            </span>
           </motion.div>
 
           {/* Main Content */}

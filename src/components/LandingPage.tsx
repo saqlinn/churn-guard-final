@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Shield, TrendingUp, Users, BarChart3, ArrowRight, Sparkles } from 'lucide-react';
+import { TrendingUp, Users, BarChart3, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface LandingPageProps {
@@ -56,25 +56,13 @@ const LandingPage = ({ onGetStarted }: LandingPageProps) => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex items-center gap-3 mb-16"
+            className="mb-16"
           >
-            <div className="w-12 h-12 churn-gradient rounded-xl flex items-center justify-center shadow-lg">
-              <Shield className="w-7 h-7 text-primary-foreground" />
-            </div>
             <span className="text-2xl font-bold text-foreground">ChurnGuard</span>
           </motion.div>
 
           {/* Main Content */}
           <div className="max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex items-center gap-2 mb-6"
-            >
-              <Sparkles className="w-5 h-5 text-primary" />
-              <span className="text-sm font-medium text-primary">AI-Powered Customer Intelligence</span>
-            </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 20 }}

@@ -4,7 +4,6 @@ import {
   BarChart3, 
   Download, 
   UserCircle,
-  Shield,
   LogOut
 } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
@@ -39,16 +38,8 @@ export function AppSidebar() {
   return (
     <Sidebar className="border-r border-border bg-card">
       <SidebarHeader className="p-4 border-b border-border">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 churn-gradient rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
-            <Shield className="w-6 h-6 text-primary-foreground" />
-          </div>
-          {!collapsed && (
-            <div>
-              <span className="text-lg font-bold text-foreground">ChurnGuard</span>
-              <p className="text-xs text-muted-foreground">Analytics Dashboard</p>
-            </div>
-          )}
+        <div className="flex items-center">
+          <span className="text-lg font-bold text-foreground">ChurnGuard</span>
         </div>
       </SidebarHeader>
 

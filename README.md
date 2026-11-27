@@ -1,73 +1,231 @@
-# Welcome to your Lovable project
+# ChurnGuard – Customer Churn Prediction & Retention Analytics
 
-## Project info
+ChurnGuard is a machine learning-powered web application designed to help businesses analyze customer churn, identify customers at risk of leaving, and explore customer retention insights through an interactive dashboard.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+The application allows users to upload customer datasets in CSV format, generate churn predictions through a trained machine learning model, visualize customer risk levels, and download prediction reports.
 
-## How can I edit this code?
+## Live Application
 
-There are several ways of editing your application.
+- **Live Demo:** https://churn-guard-final.vercel.app/
+- **Frontend Repository:** https://github.com/saqlinn/churn-guard-final
+- **Backend Repository:** https://github.com/saqlinn/churn-prediction-api
+- **Frontend Hosting:** Vercel
+- **Backend Hosting:** Render
 
-**Use Lovable**
+## Project Overview
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Customer churn is a major challenge for businesses that rely on long-term customer relationships. Identifying customers who may discontinue a service helps organizations understand customer behavior and plan retention strategies.
 
-Changes made via Lovable will be committed automatically to this repo.
+ChurnGuard addresses this problem by integrating a trained machine learning model with an interactive web dashboard. Users can upload customer data and receive churn probability scores and risk classifications for individual customers.
 
-**Use your preferred IDE**
+## Key Features
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **CSV Data Upload:** Upload customer datasets to generate churn predictions.
+- **Machine Learning Predictions:** Generate churn probability scores using a trained classification model.
+- **Customer Risk Classification:** Categorize customers into Low, Medium, and High risk levels.
+- **Interactive Dashboard:** View customer statistics and churn distribution.
+- **Analytics & Visualization:** Explore customer risk patterns through interactive charts.
+- **Customer-Level Insights:** Search and filter prediction results.
+- **Report Downloads:** Export prediction results in CSV, Excel, and text formats.
+- **Responsive Interface:** Access the dashboard across different screen sizes.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Technology Stack
 
-Follow these steps:
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, TypeScript, Vite |
+| UI & Styling | Tailwind CSS, shadcn/ui |
+| Data Visualization | Recharts |
+| State Management | React Context API, TanStack Query |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Model Serialization | Joblib |
+| API Communication | REST API |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## System Architecture
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```text
+              User
+                |
+                v
+       ChurnGuard Dashboard
+          React + TypeScript
+                |
+                v
+        CSV File Upload
+                |
+                v
+         FastAPI Backend
+             Render
+                |
+                v
+       Data Preprocessing
+                |
+                v
+       Trained ML Model
+         Scikit-learn
+                |
+                v
+       Churn Probability
+                |
+                v
+       Customer Risk Levels
+          Low / Medium / High
+                |
+                v
+          JSON Response
+                |
+                v
+       Interactive Dashboard
+                |
+                v
+        Analytics & Reports
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Application Workflow
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+1. The user accesses the ChurnGuard web application.
+2. The user uploads a customer dataset in CSV format.
+3. The frontend sends the uploaded file to the FastAPI backend.
+4. The backend preprocesses the customer data and aligns it with the trained model's expected features.
+5. The trained machine learning model generates churn probability scores.
+6. The backend classifies customers into different risk categories.
+7. The prediction results are returned to the frontend and displayed through the dashboard.
+8. Users can explore analytics, filter customers, and download prediction reports.
+
+## Backend API Integration
+
+The frontend communicates with the deployed FastAPI backend through a REST API.
+
+**Backend API Endpoint:**
+
+```text
+https://churn-prediction-api-a6ei.onrender.com/predict
+```
+
+The frontend currently uses this endpoint directly in:
+
+```text
+src/components/dashboard/FileUploader.tsx
+```
+
+The backend processes uploaded CSV files using the trained model and returns customer-level churn probabilities and risk classifications.
+
+## Project Structure
+
+```text
+churn-guard-final/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── dashboard/
+│   │   │   ├── FileUploader.tsx
+│   │   │   ├── PredictionsTable.tsx
+│   │   │   └── ChurnCharts.tsx
+│   │   │
+│   │   └── ui/
+│   │
+│   ├── contexts/
+│   │   ├── AuthContext.tsx
+│   │   └── ChurnDataContext.tsx
+│   │
+│   ├── layouts/
+│   │
+│   ├── pages/
+│   │   ├── Index.tsx
+│   │   ├── DashboardPage.tsx
+│   │   ├── UploadPage.tsx
+│   │   ├── AnalyticsPage.tsx
+│   │   ├── DownloadsPage.tsx
+│   │   └── ProfilePage.tsx
+│   │
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── package.json
+├── vite.config.ts
+└── README.md
+```
+
+*Note: This is a representative overview of the frontend structure.*
+
+## Run Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/saqlinn/churn-guard-final.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd churn-guard-final
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### 5. Open the application
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```text
+http://localhost:8080
+```
 
-**Use GitHub Codespaces**
+The frontend connects to the deployed Render backend using the API URL configured in `FileUploader.tsx`.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+To run the application with a local backend, update that URL to point to your local FastAPI server.
 
-## What technologies are used for this project?
+## Deployment
 
-This project is built with:
+The application is deployed using separate frontend and backend services.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend API | Render |
+| Source Code | GitHub |
 
-## How can I deploy this project?
+The frontend communicates with the backend through HTTP requests to generate customer churn predictions.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Future Improvements
 
-## Can I connect a custom domain to my Lovable project?
+- Implement consistent, model-based customer risk thresholds.
+- Evaluate model performance using ROC-AUC, precision, recall, and F1-score.
+- Add secure user authentication and authorization.
+- Introduce persistent storage for uploaded datasets and prediction history.
+- Add advanced customer segmentation and retention recommendations.
+- Improve API security, validation, and error handling.
 
-Yes, you can!
+## Author
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+**Saqlin Mustaq M**
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+B.Tech – Artificial Intelligence and Data Science
+
+- **GitHub:** https://github.com/saqlinn
+- **LinkedIn:** https://www.linkedin.com/in/saqlin-mustaq-94021129a/
+
+---
+
+*ChurnGuard – Turning customer data into actionable churn insights.*

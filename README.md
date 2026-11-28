@@ -18,6 +18,11 @@ Customer churn is a major challenge for businesses that rely on long-term custom
 
 ChurnGuard addresses this problem by integrating a trained machine learning model with an interactive web dashboard. Users can upload customer data and receive churn probability scores and risk classifications for individual customers.
 
+## Interface of the project
+<img width="941" height="463" alt="Screenshot 2026-11-28 212843" src="https://github.com/user-attachments/assets/f4248785-bf0e-4a84-872c-9f5f40b8cb49" />
+<img width="959" height="473" alt="image" src="https://github.com/user-attachments/assets/e8ec667d-ab44-465d-ab38-36887cc79d9b" />
+
+
 ## Key Features
 
 - **CSV Data Upload:** Upload customer datasets to generate churn predictions.
